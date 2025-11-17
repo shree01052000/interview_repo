@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+                   xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+                   xsi:schemaLocation="http://www.liquibase.org/xml/ns/dbchangelog
+                   https://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+
+    <changeSet id="0" author="admin">
+        <createTable tableName="interviews">
+            <column name="id" type="VARCHAR(36)">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="candidate_id" type="VARCHAR(36)"/>
+            <column name="scheduled_at" type="TIMESTAMP"/>
+            <column name="duration_minutes" type="INT"/>
+            <column name="status" type="VARCHAR(50)"/>
+        </createTable>
+        <createTable tableName="interview_interviewer_ids">
+            <column name="interview_id" type="VARCHAR(36)"/>
+            <column name="interviewer_id" type="VARCHAR(36)"/>
+        </createTable>
+        <createTable tableName="feedbacks">
+            <column name="id" type="VARCHAR(36)">
+                <constraints primaryKey="true" nullable="false"/>
+            </column>
+            <column name="interview_id" type="VARCHAR(36)"/>
+            <column name="interviewer_id" type="VARCHAR(36)"/>
+            <column name="comments" type="VARCHAR(2000)"/>
+            <column name="rating" type="VARCHAR(50)"/>
+            <column name="created_at" type="TIMESTAMP"/>
+        </createTable>
+
+    </changeSet>
+</databaseChangeLog>
